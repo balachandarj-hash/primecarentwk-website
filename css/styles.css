@@ -294,6 +294,7 @@ p {
   padding: 0;
   box-shadow: none;
   flex-shrink: 0;
+  min-width: max-content;
 }
 
 .site-header .logo__img,
@@ -607,32 +608,45 @@ body.modal-open {
   touch-action: none;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1240px) {
   .site-header__inner {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    width: min(100% - 2.5rem, 86rem);
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     min-height: 4.5rem;
-    column-gap: 1.5rem;
+    gap: 1rem;
     padding-block: 0.65rem;
   }
 
   .logo__img,
   .site-header .logo__img {
-    height: 2.65rem;
+    height: 2.2rem;
   }
 
   .nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.15rem;
-    justify-self: center;
+    gap: 0.1rem;
+    margin-inline: auto;
+    min-width: 0;
+  }
+
+  .nav a {
+    padding: 0 0.45rem;
+    font-size: 0.8125rem;
+  }
+
+  .nav a[aria-current="page"]::after {
+    left: 0.45rem;
+    right: 0.45rem;
   }
 
   .header-actions {
     margin-left: 0;
     justify-self: end;
+    gap: 0.45rem;
   }
 
   .header-actions .btn--header {
@@ -640,9 +654,9 @@ body.modal-open {
   }
 
   .header-actions .btn--sm {
-    height: 2.5rem;
-    padding: 0 1.05rem;
-    font-size: var(--text-sm);
+    height: 2.35rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
   }
 
   .menu-toggle {
@@ -655,19 +669,37 @@ body.modal-open {
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1380px) {
+  .site-header__inner {
+    column-gap: 1.25rem;
+  }
+
+  .logo__img,
+  .site-header .logo__img {
+    height: 2.5rem;
+  }
+
+  .nav {
+    gap: 0.15rem;
+  }
+
   .nav a {
-    padding: 0 0.85rem;
+    padding: 0 0.65rem;
     font-size: var(--text-sm);
   }
 
+  .nav a[aria-current="page"]::after {
+    left: 0.65rem;
+    right: 0.65rem;
+  }
+
   .header-actions {
-    gap: 0.7rem;
+    gap: 0.6rem;
   }
 
   .header-actions .btn--sm {
     height: 2.5rem;
-    padding: 0 1.15rem;
+    padding: 0 1rem;
     font-size: var(--text-sm);
   }
 }
