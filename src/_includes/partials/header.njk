@@ -14,7 +14,20 @@
       <a href="{{ '/' | url }}" {% if activeNav == "home" %}aria-current="page"{% endif %}>Home</a>
       <a href="{{ '/providers-network.html' | url }}" {% if activeNav == "providers" %}aria-current="page"{% endif %}>Providers Network</a>
       <a href="{{ '/doctors/' | url }}" {% if activeNav == "doctors" %}aria-current="page"{% endif %}>Find Providers</a>
-      <a href="{{ '/care-coordination.html' | url }}" {% if activeNav == "coordination" %}aria-current="page"{% endif %}>Care Coordination</a>
+      <div class="nav__dropdown">
+        <button
+          class="nav__dropdown-toggle"
+          type="button"
+          aria-haspopup="true"
+          {% if activeNav == "coordination" or activeNav == "services" or activeNav == "payroll" %}aria-current="true"{% endif %}
+        >
+          Services <span aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="nav__dropdown-menu">
+          <a href="{{ '/care-coordination.html' | url }}" {% if activeNav == "coordination" %}aria-current="page"{% endif %}>Care Coordination</a>
+          <a href="{{ '/services/payroll/' | url }}" {% if activeNav == "payroll" %}aria-current="page"{% endif %}>Payroll</a>
+        </div>
+      </div>
       <a href="{{ '/about.html' | url }}" {% if activeNav == "about" %}aria-current="page"{% endif %}>About</a>
       <a href="{{ '/blog/' | url }}" {% if activeNav == "blog" %}aria-current="page"{% endif %}>News &amp; Updates</a>
     </nav>
@@ -58,6 +71,7 @@
       <a href="{{ '/providers-network.html' | url }}">Providers Network</a>
       <a href="{{ '/doctors/' | url }}" {% if activeNav == "doctors" %}aria-current="page"{% endif %}>Find Providers</a>
       <a href="{{ '/care-coordination.html' | url }}">Care Coordination</a>
+      <a href="{{ '/services/payroll/' | url }}" {% if activeNav == "payroll" %}aria-current="page"{% endif %}>Payroll</a>
       <a href="{{ '/blog/' | url }}" {% if activeNav == "blog" %}aria-current="page"{% endif %}>News &amp; Updates</a>
       <a href="{{ '/about.html' | url }}">About</a>
       <a href="{{ '/contact.html' | url }}">Contact</a>
